@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acciones y Retos contra el Calentamiento Global</title>
+
+  <!-- Estilos -->
+  <style>
+    :root{
+      --bg:#f4faf6;
+      --card:#ffffff;
+      --accent:#1f7a4c;
+      --accent-2:#0b6bd9;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.7);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #79cc9f 0%, var(--bg) 100%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    header{
+      padding:2rem 1rem;
+      text-align:center;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color:white;
+    }
+    header h1{margin:0; font-size:1.6rem}
+    header p{margin:0.5rem 0 0; opacity:0.95}
+
+    .wrap{
+      max-width:1100px;
+      margin:1.25rem auto;
+      padding:0 1rem 3rem;
+    }
+
+    .grid{
+      display:grid;
+      gap:1rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media(min-width:920px){
+      .grid{ grid-template-columns: 1fr 380px; align-items:start; }
+    }
+
+    /* Tarjetas */
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:1rem;
+      box-shadow:0 8px 24px rgba(15,23,42,0.06);
+    }
+
+    .stats{
+      display:flex;
+      gap:0.8rem;
+      flex-wrap:wrap;
+      margin-top:0.6rem;
+    }
+    .stat{
+      flex:1 1 140px;
+      background:linear-gradient(180deg, rgba(11,107,217,0.06), rgba(11,107,217,0.02));
+      border-radius:10px;
+      padding:0.8rem;
+      text-align:center;
+    }
+    .stat h3{margin:0; font-size:1.25rem; color:var(--accent-2)}
+    .stat p{margin:0; color:var(--muted); font-size:0.85rem}
+
+    h2{margin:0 0 0.6rem 0; font-size:1.15rem}
+    p.lead{color:var(--muted); margin-bottom:0.8rem}
+
+    /* Retos */
+    .reto-list{ display:grid; gap:0.75rem; margin-top:0.5rem }
+    .reto{
+      display:flex;
+      gap:0.75rem;
+      align-items:center;
+      padding:0.75rem;
+      border-radius:10px;
+      border:1px solid rgba(15,23,42,0.04);
+    }
+    .reto .info{flex:1}
+    .reto h4{margin:0 0 0.15rem 0; font-size:0.98rem}
+    .reto p{margin:0; font-size:0.85rem; color:var(--muted)}
+    .reto .actions{display:flex; gap:0.5rem; align-items:center}
+    button.btn{
+      border:none;
+      background:var(--accent);
+      color:white;
+      padding:0.45rem 0.6rem;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:0.9rem;
+    }
+    button.btn.secondary{
+      background:transparent;
+      border:1px solid rgba(15,23,42,0.06);
+      color:var(--muted);
+      padding:0.4rem 0.6rem;
+    }
+    .completed{
+      background: linear-gradient(90deg, rgba(31,122,76,0.12), rgba(11,107,217,0.06));
+      border:1px solid rgba(31,122,76,0.08);
+    }
+
+    /* Progress */
+    .progress-wrap{display:flex; align-items:center; gap:0.6rem; margin-top:0.6rem}
+    .progress{
+      height:12px;
+      background:rgba(15,23,42,0.06);
+      border-radius:999px;
+      overflow:hidden;
+      flex:1;
+    }
+    .bar{height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); width:0%}
+
+    /* Footer small */
+    footer{ text-align:center; color:var(--muted); font-size:0.85rem; margin-top:1rem }
+    .small-tip{background:linear-gradient(180deg,#fff, #f8fff9); padding:0.6rem; border-radius:8px; border:1px solid rgba(15,23,42,0.03);}
+
+    /* Lista de ideas compacta */
+    ul.idea-list{ margin:0; padding-left:1.05rem; color:var(--muted) }
+    ul.idea-list li{ margin:0.45rem 0; }
+
+    /* Botones de export (compartir) */
+    .tools{ display:flex; gap:0.5rem; margin-top:0.7rem; flex-wrap:wrap }
+    .chip{ background:var(--glass); padding:0.45rem 0.6rem; border-radius:999px; border:1px solid rgba(15,23,42,0.03) }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Acciones contra el Calentamiento Global</h1>
+    <p>Datos clave y retos cotidianos </p>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <!-- Columna principal -->
+      <section class="card">
+        <h2>Datos sobre el calentamiento global</h2>
+        <p class="lead">
+           datos generales para comprender la escala del problema.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <h3>~1.15 °C</h3>
+            <p>Incremento promedio global de temperatura (aprox.) sobre niveles preindustrial.</p>
+          </div>
+          <div class="stat">
+            <h3>concentracion de CO₂</h3>
+            <p>en 2025,los niveles alcanzaron alrededor de 425ppm (partes por millón).</p>
+          </div>
+          <div class="stat">
+            <h3>tendencias futuras </h3>
+            <p>existe una alta posibilidad que entre 2025 y 2029 la temperatura promedio global supere temporalmente el umbral de +1.5°C. ).</p>
+          </div>
+        </div>
+
+        <hr style="margin:1rem 0; border:none; border-top:1px solid rgba(15,23,42,0.04)">
+
+        <h2>¿Por qué pequeñas acciones importan?</h2>
+        <p class="lead">Muchos cambios cotidianos suman. Si miles de personas adoptan hábitos más sostenibles, la reducción total de emisiones puede ser significativa.</p>
+
+         <div class="stats">
+          <div class="stat">
+            <h3>acciones pequeñas pueden hacer grandes cambios </h3>
+            <p></p>
+          </div>
+         </div>
+
+        <div class="small-tip">
+          <strong>Consejo:</strong> intenta completar un reto por semana y medir el cambio en tu rutina. Pequeños hábitos: cambiar una bombilla, reducir carne una vez por semana, usar transporte compartido.
+        </div>
+
+        <h2 style="margin-top:1rem">Retos fáciles para empezar </h2>
+        <div class="reto-list" id="retoList">
+          <!-- Reto template rellenado por JS -->
+        </div>
+
+        <div class="progress-wrap">
+          <div style="min-width:120px; font-size:0.95rem; color:var(--muted)">Progreso:</div>
+          <div class="progress" aria-hidden="true">
+            <div class="bar" id="progressBar" style="width:0%"></div>
+          </div>
+          <div id="progressText" style="min-width:50px; text-align:right; font-weight:700">0%</div>
+        </div>
+
+        <div class="tools">
+          <button class="btn" id="resetBtn">Reiniciar retos</button>
+          <button class="btn secondary" id="exportBtn">Copiar lista (portapapeles)</button>
+          <div class="chip" id="completedCount">0 completados</div>
+        </div>
+
+      </section>
+
+      <!-- Columna lateral -->
+      <aside>
+        <div class="card">
+          <h2>Ideas rápidas — retos cortos (1 día/1 semana)</h2>
+          <ul class="idea-list">
+            <li><strong>Día sin auto:</strong> usa bici, camina o transporte público.</li>
+            <li><strong>Lunes sin carne:</strong> reduce consumo de carne 1 día a la semana.</li>
+            <li><strong>Semanal — Reusar:</strong> evita plásticos de un solo uso toda la semana.</li>
+            <li><strong>Encender menos:</strong> apaga luces y desconecta cargadores cuando no se usan.</li>
+            <li><strong>Compostaje doméstico:</strong> separar residuos orgánicos por una semana.</li>
+          </ul>
+          <div style="margin-top:0.6rem;">
+            <strong>Retos comunitarios:</strong>
+            <ul class="idea-list">
+              <li>Organiza un intercambio de ropa (clothing swap).</li>
+              <li>Limpieza comunitaria en un parque o río.</li>
+              <li>Semanas de movilidad: incentiva a tu escuela/vecinos a reducir autos.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <h2>Ideas medibles</h2>
+          <p class="lead">Para enganchar a más gente, convierte los retos en métricas:</p>
+          <ul class="idea-list">
+            <li>Kilómetros recorridos en bici por semana.</li>
+            <li>Kg de residuos reciclados o compostados.</li>
+            <li>Número de días sin usar bolsa/plástico.</li>
+            <li>Personas que prueban "lunes sin carne".</li>
+          </ul>
+          <div style="margin-top:0.6rem">
+            <button class="btn" id="shareIdeas">Compartir ideas</button>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <small>Proyecto educativo • Guarda esta página y úsala para motivar retos en tu familia o escuela.</small>
+  </footer>
+
+  <!-- JavaScript: lista de retos y lógica -->
+  <script>
+    // Lista de retos (id, título, descripción)
+    const RETOS = [
+      {id:'r1', title:'Camina o usa bici un día', desc:'Sustituye un viaje en auto por caminar o bicicleta.'},
+      {id:'r2', title:'Lunes sin carne', desc:'Evita carne por un día para reducir emisiones de producción animal.'},
+      {id:'r3', title:'Sin plásticos desechables', desc:'Usa tu termo/bolsa/recipiente reutilizable por 7 días.'},
+      {id:'r4', title:'Apaga y desconecta', desc:'Desconecta cargadores y apaga aparatos que no uses.'},
+      {id:'r5', title:'Compostaje básico', desc:'Separa restos orgánicos durante 1 semana.'},
+      {id:'r6', title:'Ducha más corta', desc:'Reduce tu tiempo de ducha en 2 minutos.'},
+      {id:'r7', title:'Compra local', desc:'Compra productos locales para reducir transporte.'},
+      {id:'r8', title:'Repara antes de tirar', desc:'Arregla una prenda o aparato en vez de reemplazarlo.'},
+      {id:'r9', title:'Trueque o intercambio', desc:'Organiza o participa en un intercambio de ropa o libros.'},
+      {id:'r10', title:'Apaga luces durante el día', desc:'Aprovecha luz natural y apaga iluminación innecesaria.'}
+    ];
+
+    // Guardado en localStorage bajo este key
+    const STORAGE_KEY = 'retos_calentamiento_global_v1';
+
+    // Inicialización: cargar estado o crear por defecto
+    function loadState(){
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(!raw) return {};
+        return JSON.parse(raw);
+      } catch(e){ return {}; }
+    }
+    function saveState(state){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Renderizado de la lista de retos
+    const retoListEl = document.getElementById('retoList');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const completedCountEl = document.getElementById('completedCount');
+    const exportBtn = document.getElementById('exportBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const shareIdeasBtn = document.getElementById('shareIdeas');
+
+    let state = loadState(); // { r1: true, r2: false, ... }
+
+    function renderRetos(){
+      retoListEl.innerHTML = '';
+      RETOS.forEach(reto => {
+        const done = !!state[reto.id];
+        const div = document.createElement('div');
+        div.className = 'reto' + (done ? ' completed' : '');
+        div.innerHTML = `
+          <div class="info">
+            <h4>${reto.title}</h4>
+            <p>${reto.desc}</p>
+          </div>
+          <div class="actions">
+            <button class="btn" data-id="${reto.id}">${done ? 'Hecho ✅' : 'Marcar'}</button>
+            <button class="btn secondary" data-id="${reto.id}-info">Info</button>
+          </div>
+        `;
+        // botón marcar
+        div.querySelector('button.btn').addEventListener('click', e=>{
+          toggleReto(reto.id);
+        });
+        // botón info (muestra un alert simple)
+        div.querySelector('button.secondary').addEventListener('click', e=>{
+          alert(${reto.title}\\n\\n${reto.desc}\\n\\n"Consejo: Intenta hacerlo con amigos o familia para que sea más divertido."");
+        });
+
+        retoListEl.appendChild(div);
+      });
+
+      updateProgress();
+    }
+
+    function toggleReto(id){
+      state[id] = !state[id];
+      saveState(state);
+      renderRetos();
+    }
+
+    function updateProgress(){
+      const total = RETOS.length;
+      const completed = RETOS.filter(r => state[r.id]).length;
+      const pct = Math.round((completed/total)*100);
+      progressBar.style.width = pct + '%';
+      progressText.textContent = pct + '%';
+      completedCountEl.textContent = ${completed} completados;
+    }
+
+    // Export (copiar lista al portapapeles)
+    exportBtn.addEventListener('click', async ()=>{
+      let text = 'Mis retos contra el calentamiento global:\\n\\n';
+      RETOS.forEach(r=>{
+        const done = !!state[r.id] ? '✅' : '⬜';
+        text += ${done} ${r.title} — ${r.desc}\\n;
+      });
+      try {
+        await navigator.clipboard.writeText(text);
+        exportBtn.textContent = 'Copiado ✅';
+        setTimeout(()=> exportBtn.textContent = 'Copiar lista (portapapeles)', 1600);
+      } catch(e){
+        alert('No se pudo copiar automáticamente. Aquí está la lista:\\n\\n' + text);
+      }
+    });
+
+    // Reiniciar retos
+    resetBtn.addEventListener('click', ()=>{
+      if(confirm('¿Segur@ que quieres reiniciar los retos completados?')){
+        state = {};
+        saveState(state);
+        renderRetos();
+      }
+    });
+
+    // Compartir ideas (usa la API de compartir si está disponible)
+    shareIdeasBtn.addEventListener('click', async ()=>{
+      const shareText = 'Ideas de retos para reducir el cambio climático: Lunes sin carne, Día sin auto, Sin plásticos desechables, Compostaje,...';
+      if(navigator.share){
+        try {
+          await navigator.share({ title:'Retos climáticos', text: shareText });
+        } catch(e){}
+      } else {
+        try {
+          await navigator.clipboard.writeText(shareText);
+          alert('Ideas copiadas al portapapeles. Pégalos donde quieras compartirlos :)');
+        } catch(e){
+          alert('No se pudo compartir automáticamente. Texto:\\n' + shareText);
+        }
+      }
+    });
+
+    // Render inicial
+    renderRetos();
+
+    // Para desarrollo: limpiar almacenamiento en consola con clearState()
+    window.clearState = function(){ localStorage.removeItem(STORAGE_KEY); state={}; renderRetos(); }
+  </script>
+</body>
+</html>
